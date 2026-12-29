@@ -1,7 +1,7 @@
 name: Build and publish SixM Launcher release
 
 # Builds the launcher from the public source repo (L3M-75/sixm-launcher,
-# GPL-3.0) on a Windows runner and publishes the zip as a release asset in
+# GPL-3.0) on a Windows runner and publishes installer + zip as release assets in
 # this repo. Used because the locally built zip is too large for browser /
 # staging uploads. The CI-built zip's SHA-256 and size will differ from any
 # local build — site download page and update manifests must use the values
@@ -13,7 +13,7 @@ on:
       version:
         description: "Release tag to create or update"
         required: true
-        default: "v0.1.1"
+        default: "v0.1.2"
 
 permissions:
   contents: write
@@ -43,61 +43,60 @@ jobs:
         working-directory: launcher
         run: npm test
 
-      - name: Build Windows zip
+      - name: Generate SixM icon
+        working-directory: launcher
+        run: node scripts/make-icon.js
+
+      - name: Build Windows installer + zip
         working-directory: launcher
         env:
           # Unsigned for now; signing is done exclusively by SignPath once
           # approved. Never sign with a local certificate.
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npx electron-builder --win zip
+        run: npx electron-builder --win nsis zip
 
-      - name: Hash, size, and publish release asset
+      - name: Hash, size, and publish release assets
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
+          SETUP="launcher/dist/SixM-Setup.exe"
           ZIP="launcher/dist/SixM-Launcher-win-x64.zip"
-          if [ ! -f "$ZIP" ]; then
-            echo "Expected $ZIP not found; dist contents:"
-            ls -la launcher/dist || true
-            exit 1
-          fi
-          SHA256="$(sha256sum "$ZIP" | awk '{print $1}')"
-          SIZE="$(stat -c %s "$ZIP")"
-          echo "Asset: SixM-Launcher-win-x64.zip"
-          echo "Size bytes: $SIZE"
-          echo "SHA-256: $SHA256"
+          for f in "$SETUP" "$ZIP"; do
+            if [ ! -f "$f" ]; then echo "Expected $f not found:"; ls -la launcher/dist || true; exit 1; fi
+          done
+          SETUP_SHA="$(sha256sum "$SETUP" | awk '{print $1}')"
+          SETUP_SIZE="$(stat -c %s "$SETUP")"
+          ZIP_SHA="$(sha256sum "$ZIP" | awk '{print $1}')"
+          ZIP_SIZE="$(stat -c %s "$ZIP")"
           {
-            echo "### SixM Launcher $VERSION asset"
+            echo "### SixM Launcher $VERSION assets"
             echo ""
-            echo "- File: \`SixM-Launcher-win-x64.zip\`"
-            echo "- Size bytes: \`$SIZE\`"
-            echo "- SHA-256: \`$SHA256\`"
+            echo "- File: \`SixM-Setup.exe\` (installer, primary download)"
+            echo "- Size bytes: \`$SETUP_SIZE\`"
+            echo "- SHA-256: \`$SETUP_SHA\`"
+            echo "- File: \`SixM-Launcher-win-x64.zip\` (portable)"
+            echo "- Size bytes: \`$ZIP_SIZE\`"
+            echo "- SHA-256: \`$ZIP_SHA\`"
             echo ""
             echo "Use these exact values in download.html and updates/*.json."
           } >> "$GITHUB_STEP_SUMMARY"
-
-          NOTES="SixM Launcher $VERSION (Windows 64-bit, portable zip — extract and run SixM.exe).
-
-          - Any game folder can be selected now; pick the main executable if several are found. SixM multiplayer servers still require GTA V.
-          - Automatic SBT detection: if SBT is installed, SixM reads its game path and skips first-run folder setup.
-          - Server browser with search, filters, favorites and Direct Connect; allowlist/queue support.
-          - Built-in updater: checks on launch, downloads only changed files, verifies checksums (Stable/Canary channels).
-          - Not code-signed yet, so Windows SmartScreen may warn on first run (More info → Run anyway).
+          NOTES="SixM Launcher $VERSION (Windows 64-bit).
+          Recommended: SixM-Setup.exe installer (desktop + Start-menu shortcuts, uninstaller). Portable zip also attached.
+          - Host your own real server from the launcher (Host Server tab): name, max players, allowlist, live players/chat/console, LAN + direct-connect address.
+          - New SixM icon, larger maximized window, polished home (top servers, last connected, favorites, create-server card).
+          - Honest server list: SAMPLE placeholders hidden by default with no fake player counts; master list URL configurable in Settings.
+          - Any game folder selection + automatic SBT detection; allowlist/queue; built-in updater.
+          - Not code-signed yet, so Windows SmartScreen may warn (More info -> Run anyway).
           - Launcher source (GPL-3.0): https://github.com/L3M-75/sixm-launcher
-
-          SHA-256: $SHA256
-          Size: $SIZE bytes"
-
+          SixM-Setup.exe SHA-256: $SETUP_SHA ($SETUP_SIZE bytes)
+          SixM-Launcher-win-x64.zip SHA-256: $ZIP_SHA ($ZIP_SIZE bytes)"
           if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $VERSION exists; replacing asset and publishing if draft."
-            gh release upload "$VERSION" "$ZIP" --repo "$GITHUB_REPOSITORY" --clobber
-            gh release edit "$VERSION" --repo "$GITHUB_REPOSITORY" \
-              --title "SixM Launcher $VERSION" --notes "$NOTES" --draft=false --latest
+            gh release upload "$VERSION" "$SETUP" "$ZIP" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$VERSION" --repo "$GITHUB_REPOSITORY" --title "SixM Launcher $VERSION" --notes "$NOTES" --draft=false --latest
           else
-            gh release create "$VERSION" "$ZIP" --repo "$GITHUB_REPOSITORY" \
-              --title "SixM Launcher $VERSION" --notes "$NOTES" --latest
+            gh release create "$VERSION" "$SETUP" "$ZIP" --repo "$GITHUB_REPOSITORY" --title "SixM Launcher $VERSION" --notes "$NOTES" --latest
           fi
           gh release view "$VERSION" --repo "$GITHUB_REPOSITORY"
