@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Signing Policy — SixM Launcher</title>
+<meta name="description" content="Code signing policy for the SixM Launcher: free code signing provided by SignPath.io, certificate by SignPath Foundation.">
+<link rel="canonical" href="https://l3m-75.github.io/sixm/code-signing.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SixM">
+<meta property="og:title" content="Code Signing Policy — SixM Launcher">
+<meta property="og:description" content="Free code signing provided by SignPath.io, certificate by SignPath Foundation.">
+<meta property="og:url" content="https://l3m-75.github.io/sixm/code-signing.html">
+<meta property="og:image" content="https://l3m-75.github.io/sixm/assets/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html" aria-label="SixM home"><span class="six">Six</span><span class="m">M</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="servers.html">Servers</a><a href="create-server.html">Create a Server</a><a href="docs.html">Docs</a><a href="updates.html">Updates</a></nav>
+<a class="btn small" href="download.html">Download</a>
+</div></header>
+
+<main><section><div class="wrap">
+<h2>Code Signing Policy</h2>
+<p class="sub">Free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</p>
+
+<h2 style="margin-top:40px">What is signed</h2>
+<p>Only release builds of the SixM Launcher for Windows (<code>SixM.exe</code>, distributed in <code>SixM-Launcher-win-x64.zip</code>) built from the public source repository <a href="https://github.com/L3M-75/sixm-launcher">github.com/L3M-75/sixm-launcher</a> by its GitHub Actions workflow are submitted for signing. No third-party binaries are signed through this project, other than the unmodified open-source runtime components (Electron/Chromium and Node.js, under their own licenses) that ship inside the launcher package.</p>
+
+<h2 style="margin-top:40px">Team roles</h2>
+<table>
+<tr><th scope="col">Role</th><th scope="col">Who</th><th scope="col">Responsibility</th></tr>
+<tr><td>Author / maintainer</td><td>L3M-75</td><td>Writes and maintains the source code</td></tr>
+<tr><td>Reviewer</td><td>L3M-75</td><td>Reviews changes before they reach a release</td></tr>
+<tr><td>Approver</td><td>L3M-75</td><td>Approves each signing request for a release build</td></tr>
+</table>
+<p class="sub" style="margin-top:16px">All team members use multi-factor authentication (MFA) for both GitHub and SignPath accounts.</p>
+
+<h2 style="margin-top:40px">Privacy</h2>
+<p>The SixM Launcher does not collect or transmit personal data. It stores its configuration (selected game folder and executable, settings, favorites, display name, and an optional Discord user ID entered by the user) locally on the user's PC. When browsing or joining community servers, it connects to the server list and to the server the user chooses, which necessarily see the user's IP address and display name, as with any multiplayer game client.</p>
+
+<h2 style="margin-top:40px">About SixM</h2>
+<p>SixM is an original, open-source multiplayer platform launcher for community servers. A legitimate, up-to-date copy of GTA V is required to join SixM multiplayer servers; the launcher only verifies which executables exist in the folder the user selects and launches the chosen one. It contains no injection, no DRM bypass, and no modification of game files, and it is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.</p>
+</div></section></main>
+
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="index.html"><span class="six">Six</span><span class="m">M</span></a>
+<p>SixM is an independent community project, not affiliated with Rockstar Games, Take-Two Interactive, or Cfx.re.</p></div>
+<nav aria-label="Footer"><p><a href="download.html">Download</a> · <a href="servers.html">Servers</a> · <a href="create-server.html">Create a Server</a> · <a href="docs.html">Docs</a> · <a href="updates.html">Updates</a> · <a href="code-signing.html">Code Signing Policy</a></p></nav>
+</div></footer>
+</body>
+</html>
