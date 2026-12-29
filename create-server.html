@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Your Own SixM Server — GTA RP Server Hosting Guide</title>
+<meta name="description" content="Create your own SixM GTA multiplayer server: generate the server folder, set name and max players in server.cfg, add resources and scripts, open the port, and appear in the server list.">
+<link rel="canonical" href="https://l3m-75.github.io/sixm/create-server.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SixM">
+<meta property="og:title" content="Create Your Own SixM Server">
+<meta property="og:description" content="Host your own GTA roleplay or custom server on SixM — config, resources, scripts and full control.">
+<meta property="og:url" content="https://l3m-75.github.io/sixm/create-server.html">
+<meta property="og:image" content="https://l3m-75.github.io/sixm/assets/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Create your own SixM server","step":[
+{"@type":"HowToStep","name":"Generate the server folder","text":"Run the create-server wizard to generate a ready server folder with config, resources and start scripts."},
+{"@type":"HowToStep","name":"Configure server.cfg","text":"Set sv_hostname, sv_maxclients and the endpoint port, and list resources with ensure lines."},
+{"@type":"HowToStep","name":"Start the server","text":"Run start.bat on Windows or start.sh on Linux; the server announces itself to the SixM server list."},
+{"@type":"HowToStep","name":"Open the port and invite players","text":"Forward TCP port 30120 on your router or VPS firewall so players can connect from the launcher."}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html" aria-label="SixM home"><span class="six">Six</span><span class="m">M</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="servers.html">Servers</a><a href="create-server.html" aria-current="page">Create a Server</a><a href="docs.html">Docs</a><a href="updates.html">Updates</a></nav>
+<a class="btn small" href="download.html">Download</a>
+</div></header>
+
+<main><section><div class="wrap">
+<h2>Create your own SixM server</h2>
+<p class="sub">Your world, your rules. A SixM server runs on your PC or a VPS, appears in the launcher's server list, and is shaped by the resources and scripts you choose — roleplay framework, jobs, custom cars, maps and more.</p>
+
+<div class="steps">
+<div class="step"><div><h3>Generate your server folder</h3><p>The create-server wizard builds a ready folder for you: config, example resources, and <code>start.bat</code> / <code>start.sh</code> scripts.</p>
+<pre><code>npm run create-server</code></pre></div></div>
+<div class="step"><div><h3>Make it yours in server.cfg</h3><p>One config file controls everything — name, slots, port and which resources start:</p>
+<pre><code>sv_hostname "My SixM RP City"
+sv_maxclients 64
+endpoint_add_tcp "0.0.0.0:30120"
+ensure welcome
+ensure chat-commands</code></pre></div></div>
+<div class="step"><div><h3>Start it</h3><p>Run <code>start.bat</code> (Windows) or <code>./start.sh</code> (Linux). The console gives you full control: <code>status</code>, <code>players</code>, <code>say</code>, <code>kick</code>, <code>restart &lt;resource&gt;</code>. Your server announces itself to the SixM server list automatically.</p></div></div>
+<div class="step"><div><h3>Open the port, invite players</h3><p>Forward <strong>TCP 30120</strong> on your router (or open it in your VPS firewall). Players find you in the launcher's server list or direct-connect to your address.</p></div></div>
+<div class="step"><div><h3>Add resources and scripts</h3><p>Drop a resource folder in <code>resources/</code>, add an <code>ensure</code> line, restart it live from the console. Build jobs, commands, economies — the <a href="docs.html">docs</a> show how.</p></div></div>
+</div>
+
+<div class="note"><p><strong>Requirements:</strong> Node.js 18+ for the server tools, a Windows or Linux machine (a small VPS is plenty to start), and players with their own legitimate copy of the game. Full step-by-step guide, including port forwarding and troubleshooting, is in the <a href="docs.html">docs</a>.</p></div>
+</div></section></main>
+
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="index.html"><span class="six">Six</span><span class="m">M</span></a>
+<p>SixM is an independent community project, not affiliated with Rockstar Games, Take-Two Interactive, or Cfx.re.</p></div>
+<nav aria-label="Footer"><p><a href="download.html">Download</a> · <a href="servers.html">Servers</a> · <a href="create-server.html">Create a Server</a> · <a href="docs.html">Docs</a> · <a href="updates.html">Updates</a></p></nav>
+</div></footer>
+</body>
+</html>

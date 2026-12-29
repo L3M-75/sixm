@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://l3m-75.github.io/sixm/sitemap.xml

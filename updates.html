@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SixM Updates &amp; Changelog — Launcher Versions, Stable &amp; Canary</title>
+<meta name="description" content="SixM launcher updates and changelog: latest version, release notes, and Stable vs Canary update channels. The launcher checks for updates on launch and downloads only what changed.">
+<link rel="canonical" href="https://l3m-75.github.io/sixm/updates.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SixM">
+<meta property="og:title" content="SixM Updates &amp; Changelog">
+<meta property="og:description" content="Latest SixM launcher version, release notes, Stable and Canary channels.">
+<meta property="og:url" content="https://l3m-75.github.io/sixm/updates.html">
+<meta property="og:image" content="https://l3m-75.github.io/sixm/assets/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html" aria-label="SixM home"><span class="six">Six</span><span class="m">M</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="servers.html">Servers</a><a href="create-server.html">Create a Server</a><a href="docs.html">Docs</a><a href="updates.html" aria-current="page">Updates</a></nav>
+<a class="btn small" href="download.html">Download</a>
+</div></header>
+
+<main><section><div class="wrap">
+<h2>SixM updates &amp; changelog</h2>
+<p class="sub">SixM keeps itself up to date the way you expect: the launcher checks for a new version every time it starts, downloads only the files that changed, verifies them, and restarts into the new build. No reinstalling, no hunting for download links.</p>
+
+<div class="grid">
+<article class="card"><span class="tag">Stable channel</span><h3>Stable</h3>
+<p>The default for everyone. Tested builds only — if you just want to play, stay on Stable.</p>
+<div id="channel-stable"><p class="status">Loading latest Stable version…</p></div></article>
+<article class="card"><span class="tag">Canary channel</span><h3>Canary</h3>
+<p>Early test builds with new features first. Expect rough edges; switch back to Stable any time in launcher settings.</p>
+<div id="channel-canary"><p class="status">Loading latest Canary version…</p></div></article>
+</div>
+
+<h2 style="margin-top:56px">How updating works</h2>
+<div class="steps">
+<div class="step"><div><h3>Check on launch</h3><p>Every start, the launcher reads the update manifest for your channel (<code>/updates/stable.json</code> or <code>/updates/canary.json</code>) and compares versions.</p></div></div>
+<div class="step"><div><h3>Incremental download</h3><p>Only changed files download — a small patch, not the whole launcher. Interrupted downloads resume instead of restarting.</p></div></div>
+<div class="step"><div><h3>Verify, then apply</h3><p>Every download is checksum-verified before it is applied, and the launcher restarts into the new version. If anything fails, your current version keeps working.</p></div></div>
+</div>
+
+<h2 style="margin-top:56px">Release notes</h2>
+<p class="sub">SixM Launcher <strong>v0.1.0</strong> is out — <a href="https://github.com/L3M-75/sixm/releases/download/v0.1.0/SixM-Launcher-win-x64.zip" download>download it here</a> (Windows 64-bit, 104 MB). Every update after it will be listed with its version and date.</p>
+<table>
+<tr><th scope="col">Version</th><th scope="col">Channel</th><th scope="col">Date</th><th scope="col">Highlights</th></tr>
+<tr><td>0.1.0</td><td><span class="pill">Stable</span></td><td>2026-12-29</td><td>First public launcher release: first-run game-folder setup, server browser with Direct Connect, built-in updater.</td></tr>
+<tr><td>0.1.0</td><td><span class="pill">Canary</span></td><td>2026-12-29</td><td>Same build as Stable for now; early test builds will land on Canary first.</td></tr>
+</table>
+</div></section></main>
+
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="index.html"><span class="six">Six</span><span class="m">M</span></a>
+<p>SixM is an independent community project, not affiliated with Rockstar Games, Take-Two Interactive, or Cfx.re.</p></div>
+<nav aria-label="Footer"><p><a href="download.html">Download</a> · <a href="servers.html">Servers</a> · <a href="create-server.html">Create a Server</a> · <a href="docs.html">Docs</a> · <a href="updates.html">Updates</a></p></nav>
+</div></footer>
+<script src="assets/updates.js" defer></script>
+</body>
+</html>

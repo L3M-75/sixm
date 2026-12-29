@@ -1,0 +1,42 @@
+name: Publish SixM Launcher release v0.1.0
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create release with launcher zip (once)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Temporary staging copy of the launcher zip (expires 2026-12-31).
+          # The workflow verifies its SHA-256 before publishing, then the
+          # permanent copy lives as the release asset. Delete this workflow
+          # after v0.1.0 exists.
+          ZIP_URL: https://muse.ai/files/1673130712548660/1500978025479063/vpxm1fvui41q62qtjqxa7233/SixM-Launcher-win-x64.zip
+          ZIP_SHA256: a93798c3d34b30cc271596ce2c130657ed906bf0ee9d5bf5598edad8d90184b2
+        run: |
+          if gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v0.1.0 already exists, nothing to do."
+            exit 0
+          fi
+          curl -fL --retry 3 -o SixM-Launcher-win-x64.zip "$ZIP_URL"
+          echo "$ZIP_SHA256  SixM-Launcher-win-x64.zip" | sha256sum -c -
+          ls -l SixM-Launcher-win-x64.zip
+          gh release create v0.1.0 SixM-Launcher-win-x64.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "SixM Launcher v0.1.0" \
+            --notes "First public SixM launcher release (Windows 64-bit, portable zip — extract and run SixM.exe).
+
+          - First-run setup: select and verify your game files folder before Play unlocks.
+          - Server browser with search, filters, favorites and Direct Connect; live master server list.
+          - Built-in updater: checks on launch, downloads only changed files, verifies checksums (Stable/Canary channels).
+          - Not code-signed yet, so Windows SmartScreen may warn on first run.
+
+          SHA-256: $ZIP_SHA256"

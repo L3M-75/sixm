@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SixM Docs — Resources, Scripts &amp; Server Guide</title>
+<meta name="description" content="SixM documentation: getting started, server configuration, resources and scripts, chat commands, events and exports for building GTA multiplayer servers.">
+<link rel="canonical" href="https://l3m-75.github.io/sixm/docs.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SixM">
+<meta property="og:title" content="SixM Docs — Resources, Scripts &amp; Server Guide">
+<meta property="og:description" content="Build SixM servers: config, resources, scripts, commands and events.">
+<meta property="og:url" content="https://l3m-75.github.io/sixm/docs.html">
+<meta property="og:image" content="https://l3m-75.github.io/sixm/assets/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070708">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html" aria-label="SixM home"><span class="six">Six</span><span class="m">M</span></a>
+<nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="servers.html">Servers</a><a href="create-server.html">Create a Server</a><a href="docs.html" aria-current="page">Docs</a><a href="updates.html">Updates</a></nav>
+<a class="btn small" href="download.html">Download</a>
+</div></header>
+
+<main><section><div class="wrap">
+<h2>SixM documentation</h2>
+<p class="sub">Everything you need to play on SixM and to build servers, resources and scripts for it.</p>
+
+<div class="grid">
+<article class="card"><span class="tag">Players</span><h3>Getting started</h3><p><a href="download.html">Download the launcher</a>, select your game files folder on first run, then pick a server from the list or direct-connect with a <code>host:port</code> address.</p></article>
+<article class="card"><span class="tag">Server owners</span><h3>Server configuration</h3><p><code>server.cfg</code> controls your server: <code>sv_hostname</code>, <code>sv_maxclients</code>, <code>endpoint_add_tcp</code> and <code>ensure</code> lines for resources. See <a href="create-server.html">Create Your Server</a>.</p></article>
+<article class="card"><span class="tag">Developers</span><h3>Resources &amp; scripts</h3><p>A resource is a folder with a <code>6mmanifest.json</code> plus server and client scripts. Resources can register chat commands, listen to events like <code>playerJoined</code>, and export functions for other resources.</p></article>
+<article class="card"><span class="tag">Developers</span><h3>Commands &amp; events</h3><p>Register commands players type in chat (<code>/help</code>, <code>/players</code>, your own), react to joins, chat and ticks, and restart any resource live from the server console.</p></article>
+<article class="card"><span class="tag">Admin</span><h3>Console &amp; moderation</h3><p>Server console commands: <code>status</code>, <code>players</code>, <code>say</code>, <code>kick</code>, <code>ban</code>, <code>resources</code>, <code>ensure</code>, <code>stop</code>, <code>restart</code>, <code>quit</code>.</p></article>
+<article class="card"><span class="tag">Help</span><h3>Troubleshooting</h3><p>Game folder not verified? Make sure you selected the folder containing <code>GTA5.exe</code>. Server not in the list? Check the heartbeat and that TCP 30120 is open.</p></article>
+</div>
+
+<h2 style="margin-top:56px">A first resource</h2>
+<p class="sub">The example <code>welcome</code> resource greets players when they join. Edit it, run <code>restart welcome</code> in the server console, reconnect — and see your change live.</p>
+<pre><code>resources/
+  welcome/
+    6mmanifest.json   ← name, scripts, dependencies
+    server.js         ← runs on the server
+    client.js         ← runs on each player's client</code></pre>
+</div></section></main>
+
+<footer class="site"><div class="wrap cols">
+<div><a class="logo" href="index.html"><span class="six">Six</span><span class="m">M</span></a>
+<p>SixM is an independent community project, not affiliated with Rockstar Games, Take-Two Interactive, or Cfx.re.</p></div>
+<nav aria-label="Footer"><p><a href="download.html">Download</a> · <a href="servers.html">Servers</a> · <a href="create-server.html">Create a Server</a> · <a href="docs.html">Docs</a> · <a href="updates.html">Updates</a></p></nav>
+</div></footer>
+</body>
+</html>
