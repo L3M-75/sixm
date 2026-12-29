@@ -1,0 +1,103 @@
+name: Build and publish SixM Launcher release
+
+# Builds the launcher from the public source repo (L3M-75/sixm-launcher,
+# GPL-3.0) on a Windows runner and publishes the zip as a release asset in
+# this repo. Used because the locally built zip is too large for browser /
+# staging uploads. The CI-built zip's SHA-256 and size will differ from any
+# local build — site download page and update manifests must use the values
+# printed in this workflow's summary.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag to create or update"
+        required: true
+        default: "v0.1.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out launcher source
+        uses: actions/checkout@v4
+        with:
+          repository: L3M-75/sixm-launcher
+          path: launcher
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: launcher/package-lock.json
+
+      - name: Install dependencies (reproducible, from lockfile)
+        working-directory: launcher
+        run: npm ci --no-audit --no-fund
+
+      - name: Run launcher tests
+        working-directory: launcher
+        run: npm test
+
+      - name: Build Windows zip
+        working-directory: launcher
+        env:
+          # Unsigned for now; signing is done exclusively by SignPath once
+          # approved. Never sign with a local certificate.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npx electron-builder --win zip
+
+      - name: Hash, size, and publish release asset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          ZIP="launcher/dist/SixM-Launcher-win-x64.zip"
+          if [ ! -f "$ZIP" ]; then
+            echo "Expected $ZIP not found; dist contents:"
+            ls -la launcher/dist || true
+            exit 1
+          fi
+          SHA256="$(sha256sum "$ZIP" | awk '{print $1}')"
+          SIZE="$(stat -c %s "$ZIP")"
+          echo "Asset: SixM-Launcher-win-x64.zip"
+          echo "Size bytes: $SIZE"
+          echo "SHA-256: $SHA256"
+          {
+            echo "### SixM Launcher $VERSION asset"
+            echo ""
+            echo "- File: \`SixM-Launcher-win-x64.zip\`"
+            echo "- Size bytes: \`$SIZE\`"
+            echo "- SHA-256: \`$SHA256\`"
+            echo ""
+            echo "Use these exact values in download.html and updates/*.json."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          NOTES="SixM Launcher $VERSION (Windows 64-bit, portable zip — extract and run SixM.exe).
+
+          - Any game folder can be selected now; pick the main executable if several are found. SixM multiplayer servers still require GTA V.
+          - Automatic SBT detection: if SBT is installed, SixM reads its game path and skips first-run folder setup.
+          - Server browser with search, filters, favorites and Direct Connect; allowlist/queue support.
+          - Built-in updater: checks on launch, downloads only changed files, verifies checksums (Stable/Canary channels).
+          - Not code-signed yet, so Windows SmartScreen may warn on first run (More info → Run anyway).
+          - Launcher source (GPL-3.0): https://github.com/L3M-75/sixm-launcher
+
+          SHA-256: $SHA256
+          Size: $SIZE bytes"
+
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $VERSION exists; replacing asset and publishing if draft."
+            gh release upload "$VERSION" "$ZIP" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$VERSION" --repo "$GITHUB_REPOSITORY" \
+              --title "SixM Launcher $VERSION" --notes "$NOTES" --draft=false --latest
+          else
+            gh release create "$VERSION" "$ZIP" --repo "$GITHUB_REPOSITORY" \
+              --title "SixM Launcher $VERSION" --notes "$NOTES" --latest
+          fi
+          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY"
