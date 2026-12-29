@@ -3,27 +3,41 @@
   "product": "SixM Launcher",
   "channel": "canary",
   "status": "released",
-  "latestVersion": "0.1.0",
+  "latestVersion": "0.1.1",
   "releasedAt": "2026-12-29",
   "minimumSupportedVersion": "0.1.0",
   "mandatory": false,
   "download": {
-    "url": "https://github.com/L3M-75/sixm/releases/download/v0.1.0/SixM-Launcher-win-x64.zip",
-    "sha256": "a93798c3d34b30cc271596ce2c130657ed906bf0ee9d5bf5598edad8d90184b2",
-    "sizeBytes": 104219479
+    "url": "https://github.com/L3M-75/sixm/releases/download/v0.1.1/SixM-Launcher-win-x64.zip",
+    "sha256": "29a65c0f55d118bb8b0ef64d2b0a976358455059d33edb13a521d44a7e7630c7",
+    "sizeBytes": 111222609
   },
   "incremental": {
     "patches": []
   },
   "notes": [
-    "First public SixM launcher release (Windows 64-bit, portable zip \u2014 extract and run SixM.exe).",
-    "First-run setup: select and verify your game files folder before Play unlocks.",
-    "Server browser with search, filters, favorites and Direct Connect; live master server list.",
+    "SixM Launcher v0.1.1 (Windows 64-bit, portable zip \u2014 extract and run SixM.exe).",
+    "Any game folder can be selected now; pick the main executable if several are found. SixM multiplayer servers still require GTA V.",
+    "Automatic SBT detection: if SBT is installed, SixM reads its game path and skips first-run folder setup.",
+    "Server browser with search, filters, favorites and Direct Connect; allowlist/queue support.",
     "Built-in updater: checks on launch, downloads only changed files, verifies checksums (Stable/Canary channels).",
     "This build is not code-signed yet, so Windows SmartScreen may warn on first run.",
-    "Canary currently ships the same v0.1.0 build as Stable; early test builds will land here first."
+    "Canary currently ships the same v0.1.1 build as Stable; early test builds will land here first."
   ],
   "history": [
+    {
+      "version": "0.1.1",
+      "releasedAt": "2026-12-29",
+      "notes": [
+        "SixM Launcher v0.1.1 (Windows 64-bit, portable zip \u2014 extract and run SixM.exe).",
+        "Any game folder can be selected now; pick the main executable if several are found. SixM multiplayer servers still require GTA V.",
+        "Automatic SBT detection: if SBT is installed, SixM reads its game path and skips first-run folder setup.",
+        "Server browser with search, filters, favorites and Direct Connect; allowlist/queue support.",
+        "Built-in updater: checks on launch, downloads only changed files, verifies checksums (Stable/Canary channels).",
+        "This build is not code-signed yet, so Windows SmartScreen may warn on first run.",
+        "Canary currently ships the same v0.1.1 build as Stable; early test builds will land here first."
+      ]
+    },
     {
       "version": "0.1.0",
       "releasedAt": "2026-12-29",
