@@ -3,27 +3,37 @@
   "product": "SixM Launcher",
   "channel": "stable",
   "status": "released",
-  "latestVersion": "0.1.1",
+  "latestVersion": "0.1.2",
   "releasedAt": "2026-12-29",
   "minimumSupportedVersion": "0.1.0",
   "mandatory": false,
   "download": {
-    "url": "https://github.com/L3M-75/sixm/releases/download/v0.1.1/SixM-Launcher-win-x64.zip",
-    "sha256": "29a65c0f55d118bb8b0ef64d2b0a976358455059d33edb13a521d44a7e7630c7",
-    "sizeBytes": 111222609
+    "url": "https://github.com/L3M-75/sixm/releases/download/v0.1.2/SixM-Setup.exe",
+    "sha256": "45b886e862997243177c2006e12c0f4565c192ec70de4f817f7e40d56f32787d",
+    "sizeBytes": 81939018
   },
   "incremental": {
     "patches": []
   },
   "notes": [
-    "SixM Launcher v0.1.1 (Windows 64-bit, portable zip \u2014 extract and run SixM.exe).",
-    "Any game folder can be selected now; pick the main executable if several are found. SixM multiplayer servers still require GTA V.",
-    "Automatic SBT detection: if SBT is installed, SixM reads its game path and skips first-run folder setup.",
-    "Server browser with search, filters, favorites and Direct Connect; allowlist/queue support.",
-    "Built-in updater: checks on launch, downloads only changed files, verifies checksums (Stable/Canary channels).",
-    "This build is not code-signed yet, so Windows SmartScreen may warn on first run."
+    "SixM Launcher v0.1.2 \u2014 installer (SixM-Setup.exe) with desktop shortcut and SixM icon; portable zip also available.",
+    "Host Server: run a real SixM server from your PC (name, max players, allowlist, live players/chat/console).",
+    "Honest server list: SAMPLE placeholders hidden by default, no fake player counts; master list URL in Settings.",
+    "Any game folder + automatic SBT detection; allowlist/queue; built-in updater.",
+    "Not code-signed yet: SmartScreen may warn (More info -> Run anyway)."
   ],
   "history": [
+    {
+      "version": "0.1.2",
+      "releasedAt": "2026-12-29",
+      "notes": [
+        "SixM Launcher v0.1.2 \u2014 installer (SixM-Setup.exe) with desktop shortcut and SixM icon; portable zip also available.",
+        "Host Server: run a real SixM server from your PC (name, max players, allowlist, live players/chat/console).",
+        "Honest server list: SAMPLE placeholders hidden by default, no fake player counts; master list URL in Settings.",
+        "Any game folder + automatic SBT detection; allowlist/queue; built-in updater.",
+        "Not code-signed yet: SmartScreen may warn (More info -> Run anyway)."
+      ]
+    },
     {
       "version": "0.1.1",
       "releasedAt": "2026-12-29",
