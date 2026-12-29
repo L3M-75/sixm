@@ -53,7 +53,7 @@ jobs:
           # Unsigned for now; signing is done exclusively by SignPath once
           # approved. Never sign with a local certificate.
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
-        run: npx electron-builder --win nsis zip
+        run: npx electron-builder --win nsis zip --publish never
 
       - name: Hash, size, and publish release assets
         shell: bash
